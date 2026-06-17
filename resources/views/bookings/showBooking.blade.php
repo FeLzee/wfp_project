@@ -98,6 +98,13 @@
             </div>
 
             <div class="card-footer">
+                @if($booking->consultation)
+                    <a href="{{ route('consultations.show', $booking->consultation->id) }}"
+                       class="btn btn-primary">
+                        Open Consultation
+                    </a>
+                @endif
+
                 @can('update', $booking)
                     <a href="{{ route('bookings.edit', $booking->id) }}" class="btn btn-warning">
                         Edit Status

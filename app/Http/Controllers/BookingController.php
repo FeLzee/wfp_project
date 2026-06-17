@@ -21,10 +21,10 @@ class BookingController extends Controller
                 abort(403, 'Forbidden Access');
             }
 
-            $bookings = Booking::with(['member','doctor.user'])->where('doctor_id',$doctor->id)->get();
+            $bookings = Booking::with(['member','doctor.user','consultation'])->where('doctor_id',$doctor->id)->get();
         }
         else {
-            $bookings = Booking::with(['member','doctor.user'])->get();
+            $bookings = Booking::with(['member','doctor.user','consultation'])->get();
         }
 
         return view('bookings.index',compact('bookings'));
@@ -105,7 +105,7 @@ class BookingController extends Controller
     {
         $this->authorize('view', $booking);
 
-        $booking->load(['member','doctor.user']);
+        $booking->load(['member','doctor.user','consultation']);
         return view('bookings.showBooking',compact('booking'));
     }
 
@@ -148,7 +148,7 @@ class BookingController extends Controller
             abort(403, 'Forbidden Access');
         }
 
-        $bookings = Booking::with(['doctor.user'])->where('member_id',auth()->id())->latest()->get();
+        $bookings = Booking::with(['doctor.user','consultation'])->where('member_id',auth()->id())->latest()->get();
         return view('bookings.formember.myBookings',compact('bookings'));
     }
 }

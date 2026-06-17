@@ -44,6 +44,10 @@ Route::middleware('auth')->group(function () {
     Route::resource('articles', ArticleController::class);
     Route::resource('bookings', BookingController::class)->except(['create', 'store']);
     Route::resource('consultations', ConsultationController::class);
+    Route::post('/consultations/{consultation}/messages', [ConsultationController::class, 'sendMessage'])
+        ->name('consultations.messages.store');
+    Route::patch('/consultations/{consultation}/close', [ConsultationController::class, 'close'])
+        ->name('consultations.close');
 });
 
 Auth::routes();
@@ -79,6 +83,10 @@ Route::middleware('auth')->group(function () {
         ->name('member.bookings.store');
     Route::get('/member/bookings',[BookingController::class,'myBookings'])->middleware('auth')
         ->name('member.bookings');
+    Route::post('/member/bookings/{booking}/consultation', [ConsultationController::class, 'startFromBooking'])->middleware('auth')
+        ->name('member.consultations.start');
+    Route::get('/member/consultations/{consultation}', [ConsultationController::class, 'memberShow'])->middleware('auth')
+        ->name('member.consultations.show');
     Route::get('/member/articles', [ArticleController::class,'memberIndex'])->middleware('auth')
         ->name('member.articles');
     Route::get('/member/articles/{article}', [ArticleController::class,'memberShow'])->middleware('auth')

@@ -70,6 +70,13 @@
                                         Detail
                                     </a>
 
+                                    @if($booking->consultation)
+                                        <a href="{{ route('consultations.show', $booking->consultation->id) }}"
+                                            class="btn btn-primary btn-sm">
+                                            Consultation
+                                        </a>
+                                    @endif
+
                                     @can('update', $booking)
                                         <a href="{{ route('bookings.edit', $booking->id) }}"
                                             class="btn btn-warning btn-sm">

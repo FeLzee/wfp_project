@@ -3,11 +3,23 @@
 @section('content')
 
     <div class="mb-5">
-        <h1 class="fw-bold">My Bookings 📅</h1>
+        <h1 class="fw-bold">My Bookings</h1>
         <p class="text-muted">
             Track all your appointments here.
         </p>
     </div>
+
+    @if(session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if(session('error'))
+        <div class="alert alert-danger">
+            {{ session('error') }}
+        </div>
+    @endif
 
     <div class="row g-4">
         @forelse($bookings as $booking)
@@ -19,10 +31,10 @@
 
                         <hr>
 
-                        <p>📅 {{ $booking->booking_date }}</p>
-                        <p>🕒 {{ date('H:i',strtotime($booking->booking_time)) }}</p>
+                        <p>Date: {{ $booking->booking_date }}</p>
+                        <p>Time: {{ date('H:i',strtotime($booking->booking_time)) }}</p>
 
-                        <p>Status :
+                        <p>Status:
                             @switch($booking->status)
                                 @case('pending')
                                     <span class="badge bg-warning">Pending</span>
@@ -38,13 +50,27 @@
                                 @break
                             @endswitch
                         </p>
+
+                        @if($booking->consultation)
+                            <a href="{{ route('member.consultations.show', $booking->consultation->id) }}"
+                                class="btn btn-outline-primary rounded-pill">
+                                Open Consultation
+                            </a>
+                        @elseif($booking->status == 'approved')
+                            <form action="{{ route('member.consultations.start', $booking->id) }}" method="POST">
+                                @csrf
+                                <button type="submit" class="btn btn-primary rounded-pill">
+                                    Start Consultation
+                                </button>
+                            </form>
+                        @endif
                     </div>
                 </div>
             </div>
         @empty
             <div class="col-12">
                 <div class="alert alert-info">
-                        No bookings found.
+                    No bookings found.
                 </div>
             </div>
         @endforelse

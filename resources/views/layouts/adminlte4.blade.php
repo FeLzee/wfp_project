@@ -358,7 +358,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a href="{{ route('consultations.index') }}"class="nav-link @yield('sidebar-consultations')">
+                    <a href="{{ route('consultations.index') }}" class="nav-link @yield('sidebar-consultations')">
                         <i class="nav-icon bi bi-chat-dots"></i>
                         <p>Consultations</p>
                     </a>
@@ -419,7 +419,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a href="#" class="nav-link">
+                    <a href="{{ route('consultations.index') }}" class="nav-link @yield('sidebar-consultations')">
                         <i class="nav-icon bi bi-chat-dots"></i>
                         <p>Consultations</p>
                     </a>
