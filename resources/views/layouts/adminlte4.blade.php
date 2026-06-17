@@ -360,14 +360,7 @@
                 <li class="nav-item">
                     <a href="{{ route('consultations.index') }}" class="nav-link @yield('sidebar-consultations')">
                         <i class="nav-icon bi bi-chat-dots"></i>
-                        <p>Active Consultations</p>
-                    </a>
-                </li>
-
-                <li class="nav-item">
-                    <a href="{{ route('doctor.consultations.history') }}" class="nav-link @yield('sidebar-consultation-history')">
-                        <i class="nav-icon bi bi-clock-history"></i>
-                        <p>Consultation History</p>
+                        <p>Consultations</p>
                     </a>
                 </li>
             @endif
@@ -428,7 +421,14 @@
                 <li class="nav-item">
                     <a href="{{ route('consultations.index') }}" class="nav-link @yield('sidebar-consultations')">
                         <i class="nav-icon bi bi-chat-dots"></i>
-                        <p>Consultations</p>
+                        <p>Active Consultations</p>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="{{ route('doctor.consultations.history') }}" class="nav-link @yield('sidebar-consultation-history')">
+                        <i class="nav-icon bi bi-clock-history"></i>
+                        <p>Consultation History</p>
                     </a>
                 </li>
             @endif
