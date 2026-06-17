@@ -70,6 +70,8 @@ Route::middleware('auth')->group(function () {
         return redirect()->route('doctors.show',auth()->user()->doctor->id);
     })->middleware('auth')
         ->name('doctor.profile');
+    Route::get('/doctor/consultation-history', [ConsultationController::class, 'doctorHistory'])->middleware('auth')
+        ->name('doctor.consultations.history');
 
     Route::get('/member/dashboard', [DashboardController::class, 'member'])->middleware('auth')
         ->name('member.dashboard');
@@ -87,6 +89,8 @@ Route::middleware('auth')->group(function () {
         ->name('member.consultations.start');
     Route::get('/member/consultations/{consultation}', [ConsultationController::class, 'memberShow'])->middleware('auth')
         ->name('member.consultations.show');
+    Route::get('/member/consultation-history', [ConsultationController::class, 'memberHistory'])->middleware('auth')
+        ->name('member.consultations.history');
     Route::get('/member/articles', [ArticleController::class,'memberIndex'])->middleware('auth')
         ->name('member.articles');
     Route::get('/member/articles/{article}', [ArticleController::class,'memberShow'])->middleware('auth')

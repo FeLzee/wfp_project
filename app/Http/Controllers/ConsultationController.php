@@ -26,6 +26,7 @@ class ConsultationController extends Controller
             }
 
             $consultations = Consultation::with(['booking.member','booking.doctor.user'])
+                ->where('status', 'active')
                 ->whereHas('booking', function ($query) use ($doctor) {
                     $query->where('doctor_id', $doctor->id);
                 })
@@ -90,6 +91,42 @@ class ConsultationController extends Controller
         }
 
         return view('consultations.formember.show', compact('consultation'));
+    }
+
+    public function memberHistory()
+    {
+        if (auth()->user()->role !== 'member') {
+            abort(403, 'Forbidden Access');
+        }
+
+        $consultations = Consultation::with(['booking.doctor.user','messages.sender'])
+            ->where('status', 'closed')
+            ->whereHas('booking', function ($query) {
+                $query->where('member_id', auth()->id());
+            })
+            ->orderBy('ended_at', 'desc')
+            ->get();
+
+        return view('consultations.formember.history', compact('consultations'));
+    }
+
+    public function doctorHistory()
+    {
+        if (auth()->user()->role !== 'doctor' || !auth()->user()->doctor) {
+            abort(403, 'Forbidden Access');
+        }
+
+        $doctor = auth()->user()->doctor;
+
+        $consultations = Consultation::with(['booking.member','booking.doctor.user','messages.sender'])
+            ->where('status', 'closed')
+            ->whereHas('booking', function ($query) use ($doctor) {
+                $query->where('doctor_id', $doctor->id);
+            })
+            ->orderBy('ended_at', 'desc')
+            ->get();
+
+        return view('consultations.history', compact('consultations'));
     }
 
     /**

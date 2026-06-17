@@ -37,6 +37,10 @@
                     </li>
 
                     <li class="nav-item">
+                        <a class="nav-link" href="{{ route('member.consultations.history') }}">History</a>
+                    </li>
+
+                    <li class="nav-item">
                         <form action="{{ route('logout') }}" method="POST">
                             @csrf
                             <button class="btn btn-light btn-sm">Logout</button>
