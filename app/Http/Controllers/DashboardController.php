@@ -21,10 +21,8 @@ class DashboardController extends Controller
         $memberCount = User::where('role', 'member')->count();
         $articleCount = Article::count();
         $bookingCount = Booking::count();
-        $activeConsultationCount = 0;
-        // Consultation::where('status', 'active')->count()
-        $completedConsultationCount = 0;
-        // Consultation::where('status', 'closed')->count()
+        $activeConsultationCount = Consultation::where('status', 'active')->count();
+        $completedConsultationCount = Consultation::where('status', 'closed')->count();
         return view('dashboards.admin', compact(
             'doctorCount',
             'memberCount',
