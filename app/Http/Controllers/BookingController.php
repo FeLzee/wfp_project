@@ -13,8 +13,14 @@ class BookingController extends Controller
      */
     public function index()
     {
+        $this->authorize('viewAny', Booking::class);
+
         if (auth()->user()->role == 'doctor') {
             $doctor = auth()->user()->doctor;
+            if (!$doctor) {
+                abort(403, 'Forbidden Access');
+            }
+
             $bookings = Booking::with(['member','doctor.user'])->where('doctor_id',$doctor->id)->get();
         }
         else {
@@ -26,6 +32,10 @@ class BookingController extends Controller
 
     public function memberCreate(Doctor $doctor)
     {
+        if (auth()->user()->role !== 'member') {
+            abort(403, 'Forbidden Access');
+        }
+
         return view('bookings.formember.createBooking',compact('doctor'));
     }
 
@@ -47,6 +57,10 @@ class BookingController extends Controller
 
     public function memberStore(Request $request)
     {
+        if (auth()->user()->role !== 'member') {
+            abort(403, 'Forbidden Access');
+        }
+
         $request->validate([
             'doctor_id' => 'required',
             'booking_date' => 'required',
@@ -89,6 +103,8 @@ class BookingController extends Controller
      */
     public function show(Booking $booking)
     {
+        $this->authorize('view', $booking);
+
         $booking->load(['member','doctor.user']);
         return view('bookings.showBooking',compact('booking'));
     }
@@ -98,6 +114,8 @@ class BookingController extends Controller
      */
     public function edit(Booking $booking)
     {
+        $this->authorize('update', $booking);
+
         return view('bookings.editBooking',compact('booking'));
     }
 
@@ -106,6 +124,8 @@ class BookingController extends Controller
      */
     public function update(Request $request, Booking $booking)
     {
+        $this->authorize('update', $booking);
+
         $request->validate(['status' => 'required|in:pending,approved,completed,cancelled']);
         $booking->update(['status' => $request->status]);
         return redirect()->route('bookings.index')->with('success', 'Booking status updated successfully');
@@ -116,12 +136,18 @@ class BookingController extends Controller
      */
     public function destroy(Booking $booking)
     {
+        $this->authorize('delete', $booking);
+
         $booking->delete();
         return redirect()->route('bookings.index')->with('success', 'Booking deleted successfully');
     }
 
     public function myBookings()
     {
+        if (auth()->user()->role !== 'member') {
+            abort(403, 'Forbidden Access');
+        }
+
         $bookings = Booking::with(['doctor.user'])->where('member_id',auth()->id())->latest()->get();
         return view('bookings.formember.myBookings',compact('bookings'));
     }

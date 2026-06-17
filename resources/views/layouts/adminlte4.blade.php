@@ -381,7 +381,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a href="{{ route('articles.index') }}" class="nav-link">
+                    <a href="{{ route('member.articles') }}" class="nav-link">
                         <i class="nav-icon bi bi-newspaper"></i>
                         <p>Articles</p>
                     </a>

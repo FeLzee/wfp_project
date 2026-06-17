@@ -12,7 +12,9 @@ class ConsultationController extends Controller
      */
     public function index()
     {
-        //
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'Forbidden Access');
+        }
     }
 
     /**
@@ -20,7 +22,9 @@ class ConsultationController extends Controller
      */
     public function create()
     {
-        //
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'Forbidden Access');
+        }
     }
 
     /**
@@ -28,7 +32,9 @@ class ConsultationController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'Forbidden Access');
+        }
     }
 
     /**
@@ -36,7 +42,9 @@ class ConsultationController extends Controller
      */
     public function show(Consultation $consultation)
     {
-        //
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'Forbidden Access');
+        }
     }
 
     /**
@@ -44,7 +52,9 @@ class ConsultationController extends Controller
      */
     public function edit(Consultation $consultation)
     {
-        //
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'Forbidden Access');
+        }
     }
 
     /**
@@ -52,7 +62,9 @@ class ConsultationController extends Controller
      */
     public function update(Request $request, Consultation $consultation)
     {
-        //
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'Forbidden Access');
+        }
     }
 
     /**
@@ -60,6 +72,8 @@ class ConsultationController extends Controller
      */
     public function destroy(Consultation $consultation)
     {
-        //
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'Forbidden Access');
+        }
     }
 }

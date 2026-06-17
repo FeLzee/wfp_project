@@ -98,11 +98,13 @@
             </div>
 
             <div class="card-footer">
-                <a href="{{ route('bookings.edit', $booking->id) }}" class="btn btn-warning">
-                    Edit Status
-                </a>
+                @can('update', $booking)
+                    <a href="{{ route('bookings.edit', $booking->id) }}" class="btn btn-warning">
+                        Edit Status
+                    </a>
+                @endcan
 
-                @if(auth()->user()->role == 'admin')
+                @can('delete', $booking)
                     <form action="{{ route('bookings.destroy', $booking->id) }}" method="POST" class="d-inline">
                         @csrf
                         @method('DELETE')
@@ -112,7 +114,7 @@
                                 Delete Booking
                         </button>
                     </form>
-                @endif
+                @endcan
             </div>
         </div>
     </div>

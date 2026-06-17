@@ -54,7 +54,17 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/doctor/dashboard', [DashboardController::class,'doctor'])->middleware('auth')
         ->name('doctor.dashboard');
-    Route::get('/doctor/profile', function(){ return redirect()->route('doctors.show',auth()->user()->doctor->id);})->middleware('auth')
+    Route::get('/doctor/profile', function(){
+        if (auth()->user()->role !== 'doctor') {
+            abort(403, 'Forbidden Access');
+        }
+
+        if (!auth()->user()->doctor) {
+            abort(403, 'Forbidden Access');
+        }
+
+        return redirect()->route('doctors.show',auth()->user()->doctor->id);
+    })->middleware('auth')
         ->name('doctor.profile');
 
     Route::get('/member/dashboard', [DashboardController::class, 'member'])->middleware('auth')
