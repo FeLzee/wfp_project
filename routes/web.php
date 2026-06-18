@@ -44,6 +44,10 @@ Route::middleware('auth')->group(function () {
     Route::resource('articles', ArticleController::class);
     Route::resource('bookings', BookingController::class)->except(['create', 'store']);
     Route::resource('consultations', ConsultationController::class);
+    Route::post('/consultations/{consultation}/messages', [ConsultationController::class, 'sendMessage'])
+        ->name('consultations.messages.store');
+    Route::patch('/consultations/{consultation}/close', [ConsultationController::class, 'close'])
+        ->name('consultations.close');
 });
 
 Auth::routes();
@@ -54,8 +58,20 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/doctor/dashboard', [DashboardController::class,'doctor'])->middleware('auth')
         ->name('doctor.dashboard');
-    Route::get('/doctor/profile', function(){ return redirect()->route('doctors.show',auth()->user()->doctor->id);})->middleware('auth')
+    Route::get('/doctor/profile', function(){
+        if (auth()->user()->role !== 'doctor') {
+            abort(403, 'Forbidden Access');
+        }
+
+        if (!auth()->user()->doctor) {
+            abort(403, 'Forbidden Access');
+        }
+
+        return redirect()->route('doctors.show',auth()->user()->doctor->id);
+    })->middleware('auth')
         ->name('doctor.profile');
+    Route::get('/doctor/consultation-history', [ConsultationController::class, 'doctorHistory'])->middleware('auth')
+        ->name('doctor.consultations.history');
 
     Route::get('/member/dashboard', [DashboardController::class, 'member'])->middleware('auth')
         ->name('member.dashboard');
@@ -69,6 +85,12 @@ Route::middleware('auth')->group(function () {
         ->name('member.bookings.store');
     Route::get('/member/bookings',[BookingController::class,'myBookings'])->middleware('auth')
         ->name('member.bookings');
+    Route::post('/member/bookings/{booking}/consultation', [ConsultationController::class, 'startFromBooking'])->middleware('auth')
+        ->name('member.consultations.start');
+    Route::get('/member/consultations/{consultation}', [ConsultationController::class, 'memberShow'])->middleware('auth')
+        ->name('member.consultations.show');
+    Route::get('/member/consultation-history', [ConsultationController::class, 'memberHistory'])->middleware('auth')
+        ->name('member.consultations.history');
     Route::get('/member/articles', [ArticleController::class,'memberIndex'])->middleware('auth')
         ->name('member.articles');
     Route::get('/member/articles/{article}', [ArticleController::class,'memberShow'])->middleware('auth')

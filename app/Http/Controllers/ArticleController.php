@@ -24,6 +24,10 @@ class ArticleController extends Controller
 
     public function memberIndex(Request $request)
     {
+        if (auth()->user()->role !== 'member') {
+            abort(403, 'Forbidden Access');
+        }
+
         $articles = Article::with('author')->when($request->search,function($query) use ($request){
             $query->where('title','like','%'.$request->search.'%');})->orderBy('id','asc')->get();
 
@@ -79,6 +83,10 @@ class ArticleController extends Controller
 
     public function memberShow(Article $article)
     {
+        if (auth()->user()->role !== 'member') {
+            abort(403, 'Forbidden Access');
+        }
+
         return view('articles.formember.showArticle', compact('article'));
     }
 

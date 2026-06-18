@@ -22,6 +22,10 @@ class DoctorController extends Controller
 
     public function memberIndex()
     {
+        if (auth()->user()->role !== 'member') {
+            abort(403, 'Forbidden Access');
+        }
+
         $doctors = Doctor::all();
         return view('doctors.formember.index', compact('doctors'));
     }
@@ -53,6 +57,10 @@ class DoctorController extends Controller
 
     public function memberShow(Doctor $doctor)
     {
+        if (auth()->user()->role !== 'member') {
+            abort(403, 'Forbidden Access');
+        }
+
         return view('doctors.formember.show', compact('doctor'));
     }
     /**
@@ -111,7 +119,7 @@ class DoctorController extends Controller
      */
     public function destroy(Doctor $doctor)
     {
-        $this->authorize('update', $doctor);
+        $this->authorize('delete', $doctor);
         $doctor->user->delete();
         return redirect()->route('doctors.index')->with('success', 'Doctor deleted successfully');
     }

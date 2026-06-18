@@ -20,7 +20,7 @@ class ArticlePolicy
      */
     public function viewAny(User $user): bool
     {
-        return $user->role === 'member';
+        return false;
     }
 
     /**
@@ -28,7 +28,7 @@ class ArticlePolicy
      */
     public function view(User $user, Article $article): bool
     {
-        return $user->role === 'member';
+        return false;
     }
 
     /**

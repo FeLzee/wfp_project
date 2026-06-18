@@ -13,14 +13,16 @@ class DashboardController extends Controller
 {
     public function admin()
     {
+        if (auth()->user()->role !== 'admin') {
+            abort(403, 'Forbidden Access');
+        }
+
         $doctorCount = Doctor::count();
         $memberCount = User::where('role', 'member')->count();
         $articleCount = Article::count();
         $bookingCount = Booking::count();
-        $activeConsultationCount = 0;
-        // Consultation::where('status', 'active')->count()
-        $completedConsultationCount = 0;
-        // Consultation::where('status', 'closed')->count()
+        $activeConsultationCount = Consultation::where('status', 'active')->count();
+        $completedConsultationCount = Consultation::where('status', 'closed')->count();
         return view('dashboards.admin', compact(
             'doctorCount',
             'memberCount',
@@ -33,6 +35,10 @@ class DashboardController extends Controller
 
     public function member()
     {
+        if (auth()->user()->role !== 'member') {
+            abort(403, 'Forbidden Access');
+        }
+
         $doctorCount = Doctor::count();
         $articleCount = Article::count();
         $myBookingCount = Booking::where('member_id',auth()->id())->count();
@@ -41,7 +47,15 @@ class DashboardController extends Controller
 
     public function doctor()
     {
+        if (auth()->user()->role !== 'doctor') {
+            abort(403, 'Forbidden Access');
+        }
+
         $doctor = auth()->user()->doctor;
+        if (!$doctor) {
+            abort(403, 'Forbidden Access');
+        }
+
         $bookingCount = Booking::where('doctor_id',$doctor->id)->count();
         $pendingCount = Booking::where('doctor_id',$doctor->id)->where('status','pending')->count();
         $completedCount = Booking::where('doctor_id',$doctor->id)->where('status','completed')->count();

@@ -70,12 +70,21 @@
                                         Detail
                                     </a>
 
-                                    <a href="{{ route('bookings.edit', $booking->id) }}"
-                                        class="btn btn-warning btn-sm">
-                                        Edit Status
-                                    </a>
+                                    @if($booking->consultation)
+                                        <a href="{{ route('consultations.show', $booking->consultation->id) }}"
+                                            class="btn btn-primary btn-sm">
+                                            Consultation
+                                        </a>
+                                    @endif
 
-                                    @if(auth()->user()->role == 'admin')
+                                    @can('update', $booking)
+                                        <a href="{{ route('bookings.edit', $booking->id) }}"
+                                            class="btn btn-warning btn-sm">
+                                            Edit Status
+                                        </a>
+                                    @endcan
+
+                                    @can('delete', $booking)
                                         <form action="{{ route('bookings.destroy', $booking->id) }}"
                                             method="POST"
                                             class="d-inline">
@@ -87,12 +96,12 @@
                                                 Delete
                                             </button>
                                         </form>
-                                    @endif
+                                    @endcan
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="text-center">No booking data available</td>
+                                <td colspan="{{ auth()->user()->role == 'admin' ? 7 : 6 }}" class="text-center">No booking data available</td>
                             </tr>
                         @endforelse
                     </tbody>

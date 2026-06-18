@@ -98,11 +98,20 @@
             </div>
 
             <div class="card-footer">
-                <a href="{{ route('bookings.edit', $booking->id) }}" class="btn btn-warning">
-                    Edit Status
-                </a>
+                @if($booking->consultation)
+                    <a href="{{ route('consultations.show', $booking->consultation->id) }}"
+                       class="btn btn-primary">
+                        Open Consultation
+                    </a>
+                @endif
 
-                @if(auth()->user()->role == 'admin')
+                @can('update', $booking)
+                    <a href="{{ route('bookings.edit', $booking->id) }}" class="btn btn-warning">
+                        Edit Status
+                    </a>
+                @endcan
+
+                @can('delete', $booking)
                     <form action="{{ route('bookings.destroy', $booking->id) }}" method="POST" class="d-inline">
                         @csrf
                         @method('DELETE')
@@ -112,7 +121,7 @@
                                 Delete Booking
                         </button>
                     </form>
-                @endif
+                @endcan
             </div>
         </div>
     </div>
