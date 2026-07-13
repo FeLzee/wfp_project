@@ -11,9 +11,15 @@
                     @else
                         <h1>Doctor Information</h1>
                     @endif
-                    <a href="{{ route('doctors.index') }}" class="btn btn-secondary">
-                        Back
-                    </a>
+                    @if(auth()->user()->role == 'doctor')
+                        <a href="{{ route('doctor.profile') }}" class="btn btn-secondary">
+                            Back
+                        </a>
+                    @else
+                        <a href="{{ route('doctors.index') }}" class="btn btn-secondary">
+                            Back
+                        </a>
+                    @endif
                 </div>
             </div>
         </div>
