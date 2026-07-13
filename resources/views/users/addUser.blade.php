@@ -5,7 +5,12 @@
 
     <div class="app-content-header">
         <div class="container-fluid">
-            <h1>Add User</h1>
+            <div class="d-flex justify-content-between align-items-center">
+                <h1>Add User</h1>
+                <a href="{{ route('bookings.index') }}" class="btn btn-secondary">
+                    Back
+                </a>
+            </div>
         </div>
     </div>
 

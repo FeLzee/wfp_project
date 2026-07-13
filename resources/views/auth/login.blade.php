@@ -41,19 +41,6 @@
                                 @enderror
                             </div>
 
-                            <div class="d-flex justify-content-between mb-4">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox"
-                                        name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
-
-                                    <label class="form-check-label">Remember Me</label>
-                                </div>
-
-                                @if(Route::has('password.request'))
-                                    <a href="{{ route('password.request') }}">Forgot Password?</a>
-                                @endif
-                            </div>
-
                             <button type="submit" class="btn btn-primary w-100">Login</button>
                         </form>
 

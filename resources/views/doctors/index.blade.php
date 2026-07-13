@@ -32,9 +32,9 @@
                             </tr>
                         </thead>
                         <tbody>
-                            @forelse($doctors as $doctor)
+                            @forelse($doctors as $index => $doctor)
                                 <tr>
-                                    <td>{{ $doctor->id }}</td>
+                                    <td>{{ $index + 1 }}</td>
                                     <td>{{ $doctor->user->name }}</td>
                                     <td>{{ $doctor->specialization ?: '-' }}</td>
                                     <td>{{ $doctor->phone ?: '-' }}</td>
